@@ -1,0 +1,54 @@
+algoritmo "Sistema_de_cobrança"
+
+var
+  ConsumoBase: real
+  Tarifaria: inteiro
+  PerilConsumidor: caractere
+  IluminacaoPub: real
+  fatura: real
+inicio
+
+  escreval ("##Sistema_de_cobrança##")
+  escreval ("Digite o Consumo Base")
+  leia(ConsumoBase)
+  se ( ConsumoBase <= 150 )entao
+    fatura <- ConsumoBase * 0.40
+  senao
+    se ((ConsumoBase >= 151) e (ConsumoBase <=500)) entao
+      fatura <- ConsumoBase * 0.65
+    senao
+      (ConsumoBase >= 500) entao
+      fatura <- ConsumoBase * 0.90
+    fimse
+
+    escreval ("1 - Verde")
+    escreval ("2 - Amarelo")
+    escreval ("3 - Vermelha")
+
+    escolha(Tarifaria)
+      caso 2
+        fatura * 0.5
+      senao
+      caso 3
+        fatura * 0.15
+      outrocaso
+        escreval ("Resposta inválida")
+
+        leia(Tarifaria)
+
+
+      escreval ("S - social")
+      escreval ("C - comercial")
+
+      escolha
+        caso "S"
+            se (ConsumoBase < 100) entao
+              escreval ("Insenção total!")
+            fimse
+          
+        caso "C"
+          senao (ConsumoBase > 1000) entao
+            fatura <- (ConsumoBase * 0.10)
+            
+      leia (PerilConsumidor)
+          fimalgoritmo
